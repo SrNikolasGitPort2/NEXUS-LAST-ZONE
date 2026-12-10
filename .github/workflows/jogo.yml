@@ -7,22 +7,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extrair ZIP
+      - name: Organizar arquivos
         run: |
           shopt -s nullglob
-          for z in *.zip; do unzip -oq "$z" -x '.github/*'; rm "$z"; done
+          for z in *.zip */*.zip; do unzip -oq "$z" -x '.github/*'; rm "$z"; done
+          if [ ! -f project.godot ]; then
+            P=$(find . -mindepth 2 -name project.godot -not -path './.git/*' -print -quit)
+            if [ -n "$P" ]; then
+              D=$(dirname "$P")
+              rm -rf "$D/.github"
+              cp -a "$D/." .
+              rm -rf "$D"
+            fi
+          fi
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A
-          git diff --cached --quiet || (git commit -m "Extrai o projeto" && git push)
+          git diff --cached --quiet || (git commit -m "Organiza o projeto" && git push)
       - name: Testar na Godot
         run: |
+          shopt -s nullglob
+          echo "::notice title=Arquivos::$(ls -A | tr '\n' ' ')"
+          if [ ! -f project.godot ]; then
+            echo "::error::Falta o project.godot. Envie o ZIP do jogo."
+            exit 1
+          fi
           V=4.7.2-stable
           wget -q https://github.com/godotengine/godot/releases/download/$V/Godot_v${V}_linux.x86_64.zip -O /tmp/g.zip
           unzip -q /tmp/g.zip -d /tmp
           G=/tmp/Godot_v${V}_linux.x86_64
           timeout 300 $G --headless --import > /tmp/log.txt 2>&1 || true
-          for t in tests/*.gd; do timeout 120 $G --headless -s res://$t >> /tmp/log.txt 2>&1 || echo "FALHOU $t" >> /tmp/log.txt; done
-          for s in scenes/*.tscn; do timeout 120 $G --headless --quit-after 300 res://$s >> /tmp/log.txt 2>&1 || echo "FALHOU $s" >> /tmp/log.txt; done
+          for t in tests/*.gd; do timeout 120 $G --headless -s res://$t || echo "FALHOU $t"; done >> /tmp/log.txt 2>&1
+          for s in scenes/*.tscn; do timeout 120 $G --headless --quit-after 300 res://$s || echo "FALHOU $s"; done >> /tmp/log.txt 2>&1
           cat /tmp/log.txt
-          ! grep -E "SCRIPT ERROR|Parse Error|FALHOU" /tmp/log.txt
+          E=$(grep -E -A1 "SCRIPT ERROR|Parse Error|FALHOU" /tmp/log.txt | head -30 || true)
+          if [ -n "$E" ]; then
+            E=${E//%/%25}
+            echo "::error title=Erros::${E//$'\n'/%0A}"
+            exit 1
+          fi
