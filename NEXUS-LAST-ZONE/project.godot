@@ -1,0 +1,24 @@
+config_version=5
+
+[application]
+config/name="NEXUS: Last Zone"
+config/version="0.10.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+
+[autoload]
+EventBus="*res://scripts/core/event_bus.gd"
+ConfigService="*res://scripts/config/config_service.gd"
+SaveService="*res://scripts/save/save_service.gd"
+GameState="*res://scripts/core/game_state.gd"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[rendering]
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

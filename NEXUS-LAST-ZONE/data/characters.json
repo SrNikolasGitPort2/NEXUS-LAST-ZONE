@@ -1,0 +1,53 @@
+{
+ "characters": [
+  {
+   "name": "Íris",
+   "suit": "#1a8ca6",
+   "dark": "#1f212e",
+   "accent": "#ff8c1a",
+   "skin": "#cc9973"
+  },
+  {
+   "name": "Rocha",
+   "suit": "#7a5c3e",
+   "dark": "#2b241d",
+   "accent": "#d9c24a",
+   "skin": "#7a4f35"
+  },
+  {
+   "name": "Neon",
+   "suit": "#6b2fb3",
+   "dark": "#17121f",
+   "accent": "#35f2c0",
+   "skin": "#e8b996"
+  },
+  {
+   "name": "Brasa",
+   "suit": "#b32d2d",
+   "dark": "#241616",
+   "accent": "#ffd23f",
+   "skin": "#a8714f"
+  },
+  {
+   "name": "Geada",
+   "suit": "#d8e2ea",
+   "dark": "#3a4a5c",
+   "accent": "#2f9bff",
+   "skin": "#f0cbb0"
+  },
+  {
+   "name": "Musgo",
+   "suit": "#3f6b35",
+   "dark": "#1d2a1a",
+   "accent": "#c9e265",
+   "skin": "#5c3a28"
+  }
+ ],
+ "accessories": [
+  "Nenhum",
+  "Capacete",
+  "Boné",
+  "Antena",
+  "Capa"
+ ]
+}

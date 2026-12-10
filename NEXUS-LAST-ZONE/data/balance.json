@@ -1,0 +1,4 @@
+{
+  "player": { "max_health": 100, "max_shield": 100, "walk_speed": 2.5, "run_speed": 5.0, "sprint_speed": 7.5, "jump_velocity": 4.8, "crouch_speed": 2.0, "acceleration": 30, "deceleration": 40 },
+  "match": { "max_players": 16 }
+}

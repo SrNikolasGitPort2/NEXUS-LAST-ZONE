@@ -1,0 +1,30 @@
+name: Testes
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  godot:
+    runs-on: ubuntu-latest
+    env:
+      V: 4.7.2-stable
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/validate_project.py
+      - run: |
+          wget -q https://github.com/godotengine/godot/releases/download/$V/Godot_v${V}_linux.x86_64.zip
+          unzip -q Godot_v${V}_linux.x86_64.zip -d /tmp/godot
+      - shell: bash
+        run: |
+          set -o pipefail
+          G=/tmp/godot/Godot_v${V}_linux.x86_64
+          $G --headless --import 2>&1 | tee log.txt
+          $G --headless -s res://tests/run_tests.gd 2>&1 | tee -a log.txt
+          $G --headless -s res://tests/combat_tests.gd 2>&1 | tee -a log.txt
+          $G --headless --quit-after 10 2>&1 | tee -a log.txt
+          $G --headless --quit-after 60 res://scenes/training.tscn 2>&1 | tee -a log.txt
+          $G --headless -s res://tests/map_tests.gd 2>&1 | tee -a log.txt
+          $G --headless --quit-after 60 res://scenes/island.tscn 2>&1 | tee -a log.txt
+          $G --headless -s res://tests/zone_tests.gd 2>&1 | tee -a log.txt
+          $G --headless --quit-after 300 res://scenes/match.tscn 2>&1 | tee -a log.txt
+          $G --headless -s res://tests/build_tests.gd 2>&1 | tee -a log.txt
+          $G --headless -s res://tests/character_tests.gd 2>&1 | tee -a log.txt
+          $G --headless --quit-after 60 res://scenes/characters.tscn 2>&1 | tee -a log.txt
+          ! grep -E "SCRIPT ERROR|Parse Error" log.txt
