@@ -14,6 +14,7 @@ var wants_jump := false
 var crouched := false
 var combat_focus := false
 var glide := false
+var animate_visual := true
 
 var visual := Visual.new()
 var shape := CapsuleShape3D.new()
@@ -82,4 +83,5 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not _was_on_floor:
 		visual.land()
 	_was_on_floor = is_on_floor()
-	visual.animate(delta, velocity.rotated(Vector3.UP, -visual.rotation.y), is_on_floor(), crouched)
+	if animate_visual:
+		visual.animate(delta, velocity.rotated(Vector3.UP, -visual.rotation.y), is_on_floor(), crouched)

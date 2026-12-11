@@ -1,6 +1,7 @@
 extends Node3D
 ## Escolha de personagem e acessório, com prévia 3D.
 
+const Progress = preload("res://scripts/progression/progress.gd")
 const Appearance = preload("res://scripts/character/appearance.gd")
 const Visual = preload("res://scripts/character/character_visual.gd")
 
@@ -39,6 +40,8 @@ func _ready() -> void:
 func _cycle(key: String) -> void:
 	var list: Array = Appearance.catalog()["characters" if key == "character" else "accessories"]
 	data[key] = (int(data[key]) + 1) % list.size()
+	while key == "character" and not Progress.owns(data, list[data[key]]):
+		data[key] = (data[key] + 1) % list.size()
 	SaveService.save_data(data)
 	_rebuild()
 

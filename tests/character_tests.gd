@@ -4,7 +4,7 @@ extends SceneTree
 
 func _initialize() -> void:
 	var appearance: GDScript = load("res://scripts/character/appearance.gd")
-	var look: Dictionary = appearance.look(7, 6)
+	var look: Dictionary = appearance.look(11, 6)
 	var visual = load("res://scripts/character/character_visual.gd").new()
 	visual.look = look
 	root.add_child(visual)

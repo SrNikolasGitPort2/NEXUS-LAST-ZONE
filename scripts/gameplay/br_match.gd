@@ -1,6 +1,7 @@
 extends "res://scripts/gameplay/island_match.gd"
 ## Partida: salto, zona, bots, vitória e resultados.
 
+const Progress = preload("res://scripts/progression/progress.gd")
 const Bot = preload("res://scripts/ai/bot.gd")
 const Zone = preload("res://scripts/gameplay/zone.gd")
 const MatchHud = preload("res://scripts/ui/match_hud.gd")
@@ -157,10 +158,7 @@ func _finish(won: bool) -> void:
 		fighters[i].set_physics_process(false)
 	GameState.change_to(GameState.State.RESULTS)
 	var data := SaveService.load_data()
-	data.matches = int(data.matches) + 1
-	data.wins = int(data.wins) + int(won)
-	data.xp = int(data.xp) + 50 + kills * 20 + (200 if won else 0)
-	data.level = 1 + int(data.xp / 500.0)
+	Progress.add_match(data, won, kills, 1 if won else alive_count() + 1)
 	SaveService.save_data(data)
 
 	var layer := CanvasLayer.new()

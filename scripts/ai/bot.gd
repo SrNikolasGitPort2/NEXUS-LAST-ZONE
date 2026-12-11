@@ -59,7 +59,10 @@ func _physics_process(delta: float) -> void:
 	_think -= delta
 	_shot -= delta
 	if _think <= 0.0:
-		_think = 0.3
+		# Bots distantes pensam menos e não animam.
+		var far: bool = position.distance_to(game.player.position) > 70.0
+		animate_visual = not far
+		_think = 0.8 if far else 0.3
 		_decide()
 	_steer()
 	super(delta)
@@ -191,6 +194,6 @@ func _fire() -> void:
 	if hit:
 		var amount := float(gun.damage) * float(gun.pellets) * 0.6
 		if enemy == game.player:
-			game.combat.hurt(amount)
+			game.combat.hurt(amount, position)
 		else:
 			enemy.take_hit(amount, team, false)

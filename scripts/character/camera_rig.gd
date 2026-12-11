@@ -9,6 +9,8 @@ var arm := SpringArm3D.new()
 var camera := Camera3D.new()
 var _distance := 1
 var aim_fov := 0.0
+var sensitivity := 1.0
+var aim_sensitivity := 1.0
 
 
 func _ready() -> void:
@@ -23,7 +25,7 @@ func _ready() -> void:
 
 
 func look(delta: Vector2) -> void:
-	delta *= camera.fov / 75.0
+	delta *= sensitivity * camera.fov / 75.0 * (aim_sensitivity if aim_fov > 0.0 else 1.0)
 	yaw -= delta.x * 0.006
 	pitch = clampf(pitch - delta.y * 0.005, -1.2, 0.7)
 	rotation = Vector3(pitch, yaw, 0)

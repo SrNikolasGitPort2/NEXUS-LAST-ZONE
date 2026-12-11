@@ -8,6 +8,7 @@ const Bag = preload("res://scripts/ui/inventory_ui.gd")
 const Builder = preload("res://scripts/gameplay/builder.gd")
 const Appearance = preload("res://scripts/character/appearance.gd")
 const Feedback = preload("res://scripts/vfx/feedback.gd")
+const Graphics = preload("res://scripts/config/graphics.gd")
 const Combat = preload("res://scripts/weapons/combat.gd")
 const Hud = preload("res://scripts/ui/combat_hud.gd")
 const Dummy = preload("res://scripts/gameplay/dummy.gd")
@@ -33,11 +34,14 @@ func _ready() -> void:
 	player.visual.look = Appearance.look(int(saved.character), int(saved.accessory))
 	add_child(player)
 	add_child(rig)
+	rig.sensitivity = float(SaveService.load_data().sensitivity)
+	rig.aim_sensitivity = float(SaveService.load_data().aim_sensitivity)
 	rig.arm.add_excluded_object(player.get_rid())
 	rig.look(Vector2.ZERO)
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	layer.add_child(touch)
+	touch.apply(SaveService.load_data())
 	combat.player = player
 	combat.rig = rig
 	combat.spawn_point = spawn
@@ -63,6 +67,8 @@ func _ready() -> void:
 	touch.action.connect(_action)
 	bag.closed.connect(touch.set_enabled.bind(true))
 	_spawn_loot()
+	Graphics.apply(get_tree(), int(SaveService.load_data().graphics))
+	hud.show_fps = SaveService.load_data().show_fps
 	touch.looked.connect(rig.look)
 	touch.jump_pressed.connect(func() -> void: player.wants_jump = true)
 	touch.camera_pressed.connect(rig.cycle_distance)

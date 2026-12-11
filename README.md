@@ -12,3 +12,9 @@ PC: WASD, Shift, Ctrl, Espaço, botão direito para olhar, Esc.
 Combate no PC: clique para atirar, Q mira, R recarrega, E troca de arma.
 F pega, Tab abre a mochila, H cura, G lança granada.
 B entra no modo de construção.
+
+## APK
+O workflow APK publica o instalador em Releases, na tag `teste`.
+
+## Online (mesma rede Wi-Fi)
+Um jogador toca em CRIAR SALA e informa o IP; os outros digitam o IP e tocam em ENTRAR.

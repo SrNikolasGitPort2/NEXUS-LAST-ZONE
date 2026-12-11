@@ -3,6 +3,7 @@ extends Control
 
 var combat: Node
 var builder: Node
+var show_fps := true
 
 
 func _ready() -> void:
@@ -22,6 +23,10 @@ func _draw() -> void:
 		draw_line(middle + way * 6.0, middle + way * 18.0, color, 2.0)
 	if combat.hurt_time > 0.0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0, 0, 0.2))
+		if combat.hurt_from != Vector3.INF:
+			var way: Vector3 = (combat.hurt_from - combat.player.position).rotated(Vector3.UP, -combat.rig.yaw)
+			var angle := Vector2(way.x, way.z).angle()
+			draw_arc(middle, 120.0, angle - 0.35, angle + 0.35, 12, Color(1, 0.2, 0.1), 10.0)
 	var left := Vector2(middle.x - 150, size.y - 80)
 	draw_rect(Rect2(left, Vector2(combat.health.shield * 3.0, 14)), Color(0.3, 0.6, 1))
 	draw_rect(Rect2(left + Vector2(0, 20), Vector2(combat.health.health * 3.0, 20)), Color(0.3, 0.85, 0.35))
@@ -47,3 +52,5 @@ func _draw() -> void:
 		var reason: String = builder.problem()
 		status = "CONSTRUÇÃO: %s (%d) | %s | %s" % [builder.piece().name, builder.piece().cost, status, reason if reason != "" else "ATIRAR constrói, ARMA troca"]
 	draw_string(font, Vector2(middle.x - 350, 110), status, HORIZONTAL_ALIGNMENT_CENTER, 700, 20)
+	if show_fps:
+		draw_string(font, Vector2(20, 350), "FPS: %d" % Engine.get_frames_per_second(), HORIZONTAL_ALIGNMENT_LEFT, -1, 20)

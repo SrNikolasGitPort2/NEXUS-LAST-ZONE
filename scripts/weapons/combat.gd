@@ -20,9 +20,14 @@ var trigger := false
 var aiming := false
 var hit_time := 0.0
 var hurt_time := 0.0
+var hurt_from := Vector3.INF
 var dead := false
 var can_respawn := true
 var _orbs: Array = []
+var _pool: Array = []
+var _meshes := {}
+var _materials := {}
+var _line := BoxMesh.new()
 var _grenades: Array = []
 var _shot := AudioStreamPlayer.new()
 var _click := AudioStreamPlayer.new()
@@ -240,38 +245,66 @@ func _impact(hit: Dictionary, data: Dictionary, falloff: float) -> void:
 
 
 func _spark(at: Vector3, radius: float, color: Color, life: float) -> MeshInstance3D:
-	var mesh := SphereMesh.new()
-	mesh.radius = radius
-	mesh.height = radius * 2.0
-	return _effect(mesh, at, color, life)
-
-
-func _tracer(from: Vector3, to: Vector3) -> void:
-	if from.distance_to(to) < 0.5:
-		return
-	var mesh := BoxMesh.new()
-	mesh.size = Vector3(0.02, 0.02, from.distance_to(to))
-	var node := _effect(mesh, (from + to) / 2.0, Color(1, 0.85, 0.4), 0.05)
-	node.look_at(to)
-
-
-func _effect(mesh: PrimitiveMesh, at: Vector3, color: Color, life: float) -> MeshInstance3D:
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = color
-	mesh.material = material
-	var node := MeshInstance3D.new()
-	node.mesh = mesh
-	node.position = at
-	add_child(node)
+	if not _meshes.has(radius):
+		var sphere := SphereMesh.new()
+		sphere.radius = radius
+		sphere.height = radius * 2.0
+		sphere.radial_segments = 8
+		sphere.rings = 4
+		_meshes[radius] = sphere
+	var node: MeshInstance3D
 	if life > 0.0:
-		get_tree().create_timer(life).timeout.connect(node.queue_free)
+		node = _reuse(life)
+	else:
+		node = MeshInstance3D.new()
+		add_child(node)
+	node.mesh = _meshes[radius]
+	node.material_override = _material(color)
+	node.transform = Transform3D(Basis(), at)
 	return node
 
 
-func hurt(amount: float) -> void:
+func _tracer(from: Vector3, to: Vector3) -> void:
+	var length := from.distance_to(to)
+	if length < 0.5:
+		return
+	var node := _reuse(0.05)
+	node.mesh = _line
+	node.material_override = _material(Color(1, 0.85, 0.4))
+	node.transform = Transform3D(Basis(), (from + to) / 2.0)
+	node.look_at(to)
+	node.scale = Vector3(0.02, 0.02, length)
+
+
+## Reaproveita efeitos já escondidos em vez de criar um novo a cada tiro.
+func _reuse(life: float) -> MeshInstance3D:
+	var node: MeshInstance3D = null
+	for item in _pool:
+		if not item.visible:
+			node = item
+			break
+	if node == null:
+		node = MeshInstance3D.new()
+		add_child(node)
+		_pool.append(node)
+	node.visible = true
+	get_tree().create_timer(life).timeout.connect(node.hide)
+	return node
+
+
+func _material(color: Color) -> StandardMaterial3D:
+	if not _materials.has(color):
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.albedo_color = color
+		_materials[color] = material
+	return _materials[color]
+
+
+func hurt(amount: float, from := Vector3.INF) -> void:
 	if dead:
 		return
+	hurt_from = from
 	dead = health.damage(amount)
 	hurt_time = 0.3
 	player.visual.flinch = 1.0

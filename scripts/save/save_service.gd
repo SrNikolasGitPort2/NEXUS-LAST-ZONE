@@ -7,7 +7,10 @@ var path := "user://save.json"
 
 
 func defaults() -> Dictionary:
-	return {"version": VERSION, "level": 1, "xp": 0, "matches": 0, "wins": 0, "character": 0, "accessory": 0}
+	return {"version": VERSION, "level": 1, "xp": 0, "matches": 0, "wins": 0, "character": 0, "accessory": 0,
+		"kills": 0, "coins": 0, "history": [], "owned": [], "missions": {}, "sensitivity": 1.0, "volume": 1.0, "fps": 60,
+		"aim_sensitivity": 1.0, "layout": {}, "opacity": 1.0,
+		"graphics": 2, "show_fps": true}
 
 
 func save_data(data: Dictionary) -> bool:

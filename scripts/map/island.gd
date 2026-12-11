@@ -136,6 +136,7 @@ func _environment() -> void:
 	sun.rotation_degrees = Vector3(-48, 40, 0)
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 50.0
+	sun.add_to_group("sun")
 	add_child(sun)
 	var sky := Environment.new()
 	sky.background_mode = Environment.BG_COLOR
@@ -147,6 +148,7 @@ func _environment() -> void:
 	sky.fog_density = 0.0035
 	var world := WorldEnvironment.new()
 	world.environment = sky
+	world.add_to_group("world")
 	add_child(world)
 	var sea := PlaneMesh.new()
 	sea.size = Vector2(1200, 1200)
@@ -186,6 +188,13 @@ func _box(size: Vector3, at: Vector3, color: Color, tilt := 0.0) -> void:
 	var collider := CollisionShape3D.new()
 	collider.shape = shape
 	body.add_child(collider)
+	# Paredes grandes escondem o que está atrás delas (occlusion culling).
+	if size.y >= 2.5 and maxf(size.x, size.z) >= 6.0:
+		var occluder := OccluderInstance3D.new()
+		var box := BoxOccluder3D.new()
+		box.size = size
+		occluder.occluder = box
+		body.add_child(occluder)
 	add_child(body)
 
 

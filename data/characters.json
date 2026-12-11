@@ -41,6 +41,38 @@
    "dark": "#1d2a1a",
    "accent": "#c9e265",
    "skin": "#5c3a28"
+  },
+  {
+   "name": "Aurora",
+   "suit": "#e86aa6",
+   "dark": "#2a1830",
+   "accent": "#7ef9ff",
+   "skin": "#e8b996",
+   "price": 300
+  },
+  {
+   "name": "Eclipse",
+   "suit": "#15151c",
+   "dark": "#050508",
+   "accent": "#ff3355",
+   "skin": "#8a5a40",
+   "price": 600
+  },
+  {
+   "name": "Titã",
+   "suit": "#8c8f99",
+   "dark": "#33353d",
+   "accent": "#ff7a00",
+   "skin": "#cc9973",
+   "level": 3
+  },
+  {
+   "name": "Fênix",
+   "suit": "#d9480f",
+   "dark": "#3b0d02",
+   "accent": "#ffe066",
+   "skin": "#7a4f35",
+   "level": 5
   }
  ],
  "accessories": [

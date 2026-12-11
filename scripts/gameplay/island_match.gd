@@ -10,7 +10,6 @@ var _region := Label.new()
 
 func _ready() -> void:
 	super()
-	rig.camera.far = 450.0
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	_region.add_theme_font_size_override("font_size", 28)

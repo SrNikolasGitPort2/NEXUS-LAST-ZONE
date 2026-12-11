@@ -17,6 +17,7 @@ var swap := 0.0
 var reload := 0.0
 
 var look: Dictionary = {}
+static var _cache := {}  # malhas compartilhadas entre personagens
 
 
 func _ready() -> void:
@@ -55,6 +56,7 @@ func _ready() -> void:
 
 
 func set_gun(length: float) -> void:
+	gun.mesh = gun.mesh.duplicate()
 	(gun.mesh as BoxMesh).size.y = length
 	gun.position.y = -0.5 - length / 2.0
 
@@ -107,13 +109,16 @@ func _joint(parent: Node3D, at: Vector3) -> Node3D:
 
 
 func _box(parent: Node3D, size: Vector3, at: Vector3, color: Color) -> MeshInstance3D:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	mesh.material = material
+	var key := [size, color]
+	if not _cache.has(key):
+		var mesh := BoxMesh.new()
+		mesh.size = size
+		var material := StandardMaterial3D.new()
+		material.albedo_color = color
+		mesh.material = material
+		_cache[key] = mesh
 	var instance := MeshInstance3D.new()
-	instance.mesh = mesh
+	instance.mesh = _cache[key]
 	instance.position = at
 	parent.add_child(instance)
 	return instance

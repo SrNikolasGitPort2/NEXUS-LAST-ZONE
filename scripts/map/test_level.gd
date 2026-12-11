@@ -7,6 +7,7 @@ func _ready() -> void:
 	sun.rotation_degrees = Vector3(-50, 35, 0)
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 40.0
+	sun.add_to_group("sun")
 	add_child(sun)
 	var sky := Environment.new()
 	sky.background_mode = Environment.BG_COLOR
@@ -15,6 +16,7 @@ func _ready() -> void:
 	sky.ambient_light_color = Color(0.5, 0.55, 0.65)
 	var world := WorldEnvironment.new()
 	world.environment = sky
+	world.add_to_group("world")
 	add_child(world)
 
 	_block(Vector3(60, 1, 60), Vector3(0, -0.5, 0), Color(0.3, 0.5, 0.28))

@@ -1,5 +1,5 @@
 # Progresso
-**Etapa atual:** 10 (aguardando teste no aparelho)
+**Etapa atual:** 14 e 15 (aguardando teste no aparelho)
 
 ## Implementado
 - Etapas 1 a 5: aprovadas pelo dono no Android.
@@ -10,7 +10,17 @@
 
 - Etapa 10: sons de movimento, coleta, cura, construção, zona e vitória; vento; partículas; tremor de câmera.
 
+- Etapa 11: menu completo, perfil, histórico, missões, passe, loja com créditos do jogo, coleção, ajustes, direção do dano.
+
+- Etapa 12: editor de controles (posição, tamanho, opacidade), sensibilidade na mira.
+
+- Etapa 13: 5 perfis gráficos, contador de FPS, pooling de efeitos, malhas compartilhadas, occlusion culling, bots distantes simplificados. Ganho ainda não medido no aparelho.
+
+- Etapa 14 (parcial): arena em rede local com anfitrião autoritativo. Faltam internet, matchmaking, equipes, zona, loot, reconexão com estado e predição no cliente.
+- Etapa 15 (parcial): ícone, preset Android, workflow de APK de teste.
+
 ## Testes
+- GitHub Actions passou com a versão enviada em 10/12/2026.
 - Validação de estrutura (Python): passou.
 - Testes GDScript: ainda não executados.
 
@@ -18,4 +28,4 @@
 - Bots não constroem. Peças não caem quando o apoio é destruído.
 
 ## Pendente
-- Etapas 11 a 15. Modelos 3D com esqueleto e texturas. Preset de APK. Multiplayer exige servidor.
+- Completar 14 e 15, assinatura de release, build de PC, auditoria. Modelos 3D com esqueleto e texturas. Preset de APK. Multiplayer exige servidor.
