@@ -1,0 +1,29 @@
+config_version=5
+
+[application]
+config/name="NEXUS: Last Zone"
+config/version="1.5.0"
+run/main_scene="res://scenes/intro.tscn"
+config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=false
+config/features=PackedStringArray("4.7", "Mobile")
+
+[autoload]
+EventBus="*res://scripts/core/event_bus.gd"
+ConfigService="*res://scripts/config/config_service.gd"
+SaveService="*res://scripts/save/save_service.gd"
+GameState="*res://scripts/core/game_state.gd"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[rendering]
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
+renderer/rendering_method="mobile"
+occlusion_culling/use_occlusion_culling=true
+textures/vram_compression/import_etc2_astc=true
