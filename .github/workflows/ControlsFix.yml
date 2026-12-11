@@ -1,0 +1,23 @@
+name: Corrigir botoes
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  corrigir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Corrigir tela
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd scripts/ui
+          sed -i 's/set_anchors_preset(Control.PRESET_FULL_RECT)/set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)/' touch_controls.gd combat_hud.gd match_hud.gd
+          if git diff --quiet; then echo "Já corrigido"; exit 0; fi
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git commit -am "Corrige botões fora da tela"
+          git push
+          gh workflow run jogo.yml
+          gh workflow run apk.yml
