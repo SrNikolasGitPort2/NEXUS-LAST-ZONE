@@ -1,0 +1,95 @@
+{
+ "rarities": [
+  {
+   "name": "Comum",
+   "mult": 1.0,
+   "color": "#b8b8b8"
+  },
+  {
+   "name": "Incomum",
+   "mult": 1.08,
+   "color": "#4caf50"
+  },
+  {
+   "name": "Raro",
+   "mult": 1.16,
+   "color": "#2196f3"
+  },
+  {
+   "name": "Épico",
+   "mult": 1.24,
+   "color": "#a64dff"
+  },
+  {
+   "name": "Lendário",
+   "mult": 1.32,
+   "color": "#ff9800"
+  }
+ ],
+ "items": {
+  "bandage": {
+   "name": "Bandagem",
+   "max": 5,
+   "health": 25,
+   "shield": 0,
+   "time": 2
+  },
+  "medkit": {
+   "name": "Kit médico",
+   "max": 2,
+   "health": 100,
+   "shield": 0,
+   "time": 5
+  },
+  "potion": {
+   "name": "Célula de escudo",
+   "max": 3,
+   "health": 0,
+   "shield": 50,
+   "time": 3
+  },
+  "core": {
+   "name": "Núcleo Nexus",
+   "max": 1,
+   "health": 100,
+   "shield": 100,
+   "time": 1
+  },
+  "grenade": {
+   "name": "Granada",
+   "max": 4,
+   "health": 0,
+   "shield": 0,
+   "time": 0
+  },
+  "vest": {
+   "name": "Colete",
+   "max": 1,
+   "health": 0,
+   "shield": 0,
+   "time": 0
+  }
+ },
+ "ammo": {
+  "leve": {
+   "max": 240,
+   "pack": 40
+  },
+  "media": {
+   "max": 240,
+   "pack": 40
+  },
+  "pesada": {
+   "max": 30,
+   "pack": 8
+  },
+  "cartucho": {
+   "max": 40,
+   "pack": 10
+  },
+  "energia": {
+   "max": 40,
+   "pack": 8
+  }
+ }
+}
