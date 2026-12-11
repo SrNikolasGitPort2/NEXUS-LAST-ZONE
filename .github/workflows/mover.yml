@@ -1,0 +1,27 @@
+name: Mover
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  mover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mover pasta para a raiz
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          P=$(find . -mindepth 2 -name project.godot -not -path './.git/*' -print -quit)
+          if [ -z "$P" ]; then echo "Nada para mover"; exit 0; fi
+          D=$(dirname "$P")
+          rm -rf "$D/.github"
+          cp -a "$D/." .
+          rm -rf "$D"
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Move o projeto para a raiz"
+          git push
+          gh workflow run jogo.yml
+          gh workflow run apk.yml
