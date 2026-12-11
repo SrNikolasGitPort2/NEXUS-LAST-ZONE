@@ -1,0 +1,39 @@
+name: APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar APK
+        run: |
+          V=4.7.2-stable
+          URL=https://github.com/godotengine/godot/releases/download/$V
+          wget -q $URL/Godot_v${V}_linux.x86_64.zip $URL/Godot_v${V}_export_templates.tpz
+          unzip -q Godot_v${V}_linux.x86_64.zip -d /tmp
+          T=$HOME/.local/share/godot/export_templates/4.7.2.stable
+          mkdir -p $T $HOME/.config/godot build
+          unzip -qj Godot_v${V}_export_templates.tpz templates/android_debug.apk templates/android_release.apk templates/version.txt -d $T
+          rm Godot_v${V}*
+          keytool -genkeypair -keystore /tmp/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Debug"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME_17_X64" > $HOME/.config/godot/editor_settings-4.7.tres
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH=/tmp/debug.keystore
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+          G=/tmp/Godot_v${V}_linux.x86_64
+          $G --headless --import || true
+          $G --headless --export-debug Android build/nexus.apk 2>&1 | tee /tmp/export.txt
+          if [ ! -f build/nexus.apk ]; then
+            E=$(grep -iE -A2 "error" /tmp/export.txt | head -30 || true)
+            echo "::error title=Exportação::${E//$'\n'/%0A}"
+            exit 1
+          fi
+      - name: Publicar para baixar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete teste --yes --cleanup-tag || true
+          gh release create teste build/nexus.apk --prerelease --title "APK de teste" --notes "Versão de teste para Android."
+          
